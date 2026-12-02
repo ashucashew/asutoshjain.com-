@@ -2,6 +2,7 @@
 title: "When Humans Stop Being Needed"
 subtitle: "The likelier AI danger isn't a robot uprising. It's AI getting good enough at work that people stop being needed."
 date: 2026-11-11
+draft: true
 cover: /images/covers/when-humans-stop-being-needed.webp
 coverAlt: "Cartoon of a person relaxing on a bench with a tablet showing a monthly AI dividend, overlooking a city run by robots and drones, with an abandoned office chair and briefcase in the grass and a retired horse grazing nearby"
 ---
