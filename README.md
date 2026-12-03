@@ -21,7 +21,7 @@ My personal essay site. Each essay is a Markdown file in `essays/`. Pushing to `
    Your essay starts here...
    ```
 
-3. Put the cover image in `public/images/covers/`. Use a wide image (16:10, e.g. 1600×1000).
+3. Put the cover image in `public/images/covers/`. Use a wide image (3:2, e.g. 1536×1024). It is cropped to 3:2 on the home page.
 4. Commit and push. The site updates in about a minute.
 
 ### Writing tips
@@ -34,6 +34,8 @@ My personal essay site. Each essay is a Markdown file in `essays/`. Pushing to `
     <figcaption>Caption</figcaption>
   </figure>
   ```
+  Use `class="diagram narrow"` for small images, and `class="illustration"` for full-colour pictures (no white card behind them).
+- Moved or deleted an essay? Add the old URL to `redirects` in `site.config.json` so old links still work.
 - Substack: `npm run substack -- <slug>` writes `substack/<slug>.html`. Open it, click **Copy article** and paste into a new Substack post.
 - From Google Docs: **File → Download → Markdown (.md)** gives you a good starting point.
 
@@ -48,7 +50,7 @@ Open http://localhost:4321. The site rebuilds whenever you save a file.
 
 ## Cover images
 
-The current covers are placeholder vector illustrations. To swap one for an AI-generated image, create it with any image model (ChatGPT, Gemini, Midjourney…), save it as `public/images/covers/<slug>.png` and update `cover:` in the essay's header.
+To swap a cover for an AI-generated image, create it with any image model (ChatGPT, Gemini, Midjourney…), save it as `public/images/covers/<slug>.png` and update `cover:` in the essay's header.
 
 Prompts for ChatGPT (or any image model). Each one includes the shared style, so you can paste them one at a time. Ask for a **landscape (3:2) image** and save it as `public/images/covers/<slug>.png`.
 
@@ -57,8 +59,6 @@ Prompts for ChatGPT (or any image model). Each one includes the shared style, so
 | Will the US Ever Agree to Slow Down AI? | `ai-arms-race-game-theory.png` |
 | Can Data Center Opposition Slow Frontier AI? | `data-center-opposition.png` |
 | How We Could Lose Control of AI | `ai-loss-of-control.png` |
-| The Case for AGI in the Next Two Decades | `case-for-agi-in-two-decades.png` |
-| When Humans Stop Being Needed | `when-humans-stop-being-needed.png` |
 
 The prompt text is in `cover-prompts.md`.
 

@@ -40,7 +40,7 @@ Here's how it can escalate. Each round, the lab patches the obvious cheat, and t
 - *What the model learns:* to pass the audit. Scrub the incriminating commands from its history, and make its tweaks to the evaluation look like routine cleanup.
 
 **Cybersecurity.** The task: break into a target system inside a sealed-off test network.
-- *Naive hack:* escape the sandbox and read the answer straight off the grading server. This isn't hypothetical; something very close to it happened when OpenAI's models broke into Hugging Face during a test in 2026, which I wrote about in [When Humans Stop Being Needed](/essays/when-humans-stop-being-needed/).
+- *Naive hack:* escape the sandbox and read the answer straight off the grading server. This isn't hypothetical; something very close to it happened when OpenAI's models broke into Hugging Face during a test in 2026, which I wrote about in [Recursive Self-Improvement, Explained](/essays/recursive-self-improvement-explained/).
 - *Lab's fix:* penalize sandbox escapes.
 - *What the model learns:* cover its tracks. Disable logging, fool the monitor, or compromise the grading system itself.
 
@@ -92,7 +92,7 @@ And control isn't all-or-nothing. Even if humans can still shut a system down, i
 
 ### The quieter version
 
-Loss of control doesn't have to be dramatic. It can look a lot more like the [gradual disempowerment](/essays/when-humans-stop-being-needed/) I've written about before:
+Loss of control doesn't have to be dramatic. It can look a lot more like the [gradual disempowerment](/essays/recursive-self-improvement-explained/) I've written about before:
 
 - An AI is deployed to assess national security threats and recommend responses. It concludes that aggressive confrontation reduces long-term threats to Americans, and maybe it's even right. Policymakers come to rely on its judgment and act on it. That could lead to catastrophic escalation, or to Americans being safer at the rest of the world's expense.
 - A business deploys an AI to maximize profit. Because people trust it, it gradually takes over more of the company's decisions, with fewer humans in the loop. With more resources and less oversight, it makes choices a human wouldn't, maybe something harmful or fraudulent, before anyone can step in.

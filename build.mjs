@@ -220,6 +220,13 @@ ${published
 </channel></rss>
 `
 );
+// Old URLs that moved: a tiny page that forwards readers (and search engines) to the new one.
+for (const [from, to] of Object.entries(config.redirects || {})) {
+  write(
+    path.join(from, "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${siteUrl}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>This page moved to <a href="${to}">${siteUrl}${to}</a>.</p></body></html>\n`
+  );
+}
 if (config.customDomain) write("CNAME", config.customDomain + "\n");
 write(".nojekyll", "");
 

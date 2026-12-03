@@ -5,6 +5,13 @@
   "url": "https://asutoshjain.com",
   "customDomain": "asutoshjain.com",
   "links": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/asutosh-ashu-jain" }
-  ]
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/asutosh-ashu-jain"
+    }
+  ],
+  "redirects": {
+    "/essays/when-humans-stop-being-needed/": "/essays/recursive-self-improvement-explained/",
+    "/essays/case-for-agi-in-two-decades/": "/essays/recursive-self-improvement-explained/"
+  }
 }

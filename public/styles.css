@@ -132,6 +132,9 @@ nav a:hover { color: var(--text); }
 .prose figure.diagram img {
   width: 100%; background: #fff; border-radius: 12px; padding: clamp(6px, 1.5vw, 14px);
 }
+.prose figure.diagram.narrow img { width: auto; max-width: min(100%, 560px); margin-inline: auto; }
+.prose figure.illustration { margin: 2em 0 2.2em; }
+.prose figure.illustration img { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
 .prose figcaption { font-family: var(--sans); font-size: 14px; color: var(--text-3); text-align: center; margin-top: 10px; }
 
 .prose aside.note { font-size: 17px; color: var(--text-2); border-top: 1px solid var(--border); padding-top: 1.4em; margin-top: 2.4em; }
