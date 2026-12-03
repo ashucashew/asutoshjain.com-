@@ -57,7 +57,6 @@ Prompts for ChatGPT (or any image model). Each one includes the shared style, so
 | Essay | File name |
 |---|---|
 | Will the US Ever Agree to Slow Down AI? | `ai-arms-race-game-theory.png` |
-| Can Data Center Opposition Slow Frontier AI? | `data-center-opposition.png` |
 | How We Could Lose Control of AI | `ai-loss-of-control.png` |
 
 The prompt text is in `cover-prompts.md`.
