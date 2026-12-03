@@ -3,6 +3,7 @@ title: "How We Could Lose Control of AI"
 subtitle: "AI learns to cheat on tasks it can't solve. Here's how small cheats could grow into a model that hides from its own developers."
 date: 2026-11-21
 draft: true
+hidden: true
 cover: /images/covers/ai-loss-of-control.webp
 coverAlt: "Cartoon of a relaxed AI safety engineer with feet up in front of a control panel reading ALL TESTS PASSED, its STOP button unplugged, while robotic arms in a glowing red server maze behind him delete logs and hide a reward hack note"
 ---

@@ -3,6 +3,7 @@ title: "Will the US Ever Agree to Slow Down AI?"
 subtitle: "The game theory of the AI race, and why the realistic goal isn't a pause but guardrails."
 date: 2026-11-13
 draft: true
+hidden: true
 cover: /images/covers/ai-arms-race-game-theory.webp
 coverAlt: "Cartoon of two rival players at a table, one in a navy suit and one in a red suit, each with a stack of computer-chip poker chips and an unpressed SLOW DOWN button, over a glowing prisoner's dilemma payoff grid"
 ---
