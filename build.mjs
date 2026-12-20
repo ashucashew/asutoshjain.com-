@@ -132,6 +132,10 @@ const draftRow = (e) => `
 const homeBody = `
 <section class="wrap intro">
   <h1>Essays</h1>
+  <a class="card-link substack-link" href="https://ashujain17.substack.com/p/will-we-need-to-blow-up-data-centers">
+    <h2 class="card-title">Will We Need to Blow Up Data Centers?</h2>
+    <span class="read-more">Read on Substack <span aria-hidden="true">→</span></span>
+  </a>
 </section>
 <section class="wrap essay-list">
 ${published.map(card).join("\n")}
