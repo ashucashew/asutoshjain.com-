@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 // Builds the site: essays/*.md -> dist/
 // Run with: npm run build   (or `npm run dev` to rebuild on save and serve locally)
 import fs from "node:fs";
@@ -103,13 +102,13 @@ const meta = (e) =>
 
 const card = (e) => `
   <article class="card">
-    <a class="card-link" href="${esc(e.url)}" aria-label="${esc(e.title)}">
-      <div class="card-image"><img src="${esc(e.cover)}" alt="${esc(e.coverAlt || "")}" loading="lazy"></div>
+    <a class="card-link" href="${e.url}" aria-label="${esc(e.title)}">
+      <div class="card-image"><img src="${e.cover}" alt="${esc(e.coverAlt || "")}" loading="lazy"></div>
       <div class="card-body">
         <h2 class="card-title">${esc(e.title)}</h2>
         <p class="card-subtitle">${esc(e.subtitle || "")}</p>
-        <div class="meta">${e.readMins ? meta(e) : fmtDate(e.date)}</div>
-        <span class="read-more">${e.url.startsWith("https:") ? "Read on Substack" : "Read essay"} <span aria-hidden="true">→</span></span>
+        <div class="meta">${meta(e)}</div>
+        <span class="read-more">Read essay <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </article>`;
@@ -130,27 +129,16 @@ const draftRow = (e) => `
       </a>
     </li>`;
 
-let featured;
-try {
-  featured = JSON.parse(execFileSync("python3", ["feed-cards.py"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
-} catch {
-  console.warn("Substack unavailable. Keeping the existing homepage links.");
-}
-if (featured) for (const [index, slug] of [[1, "recursive-self-improvement-explained"], [2, "data-center-opposition"]]) {
-  const { cover, coverAlt, readMins, subtitle } = published.find(e => e.slug === slug);
-  Object.assign(featured[index], { cover, coverAlt, readMins, subtitle });
-}
-
 const homeBody = `
 <section class="wrap intro">
   <h1>Essays</h1>
-${featured ? "" : `  <a class="card-link substack-link" href="https://ashujain17.substack.com/p/will-we-need-to-blow-up-data-centers">
+  <a class="card-link substack-link" href="https://ashujain17.substack.com/p/will-we-need-to-blow-up-data-centers">
     <h2 class="card-title">Latest essay</h2>
     <span class="read-more">Read on Substack <span aria-hidden="true">→</span></span>
-  </a>`}
+  </a>
 </section>
 <section class="wrap essay-list">
-${(featured || published).map(card).join("\n")}
+${published.map(card).join("\n")}
 </section>
 ${
   drafts.length
