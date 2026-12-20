@@ -2,6 +2,7 @@
 title: "Can Data Center Opposition Slow Frontier AI?"
 subtitle: "Local backlash against data centers is surging. It is still an unreliable and poorly aimed AI safety lever."
 date: 2026-11-22
+substack: https://ashujain17.substack.com/p/can-data-center-opposition-slow-frontier
 cover: /images/covers/data-center-opposition.webp
 coverAlt: "Painting of a crowded, dimly lit county meeting at night: a man at the microphone pleads with tired council members seated behind a glowing model of a data center campus, while cranes light up a real one under construction outside the window"
 ---

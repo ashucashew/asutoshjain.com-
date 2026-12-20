@@ -102,13 +102,13 @@ const meta = (e) =>
 
 const card = (e) => `
   <article class="card">
-    <a class="card-link" href="${e.url}" aria-label="${esc(e.title)}">
-      <div class="card-image"><img src="${e.cover}" alt="${esc(e.coverAlt || "")}" loading="lazy"></div>
+    <a class="card-link${e.cover ? "" : " substack-link"}" href="${esc(e.substack || e.url)}" aria-label="${esc(e.title)}">
+      ${e.cover ? `<div class="card-image"><img src="${esc(e.cover)}" alt="${esc(e.coverAlt || "")}" loading="lazy"></div>` : ""}
       <div class="card-body">
         <h2 class="card-title">${esc(e.title)}</h2>
-        <p class="card-subtitle">${esc(e.subtitle || "")}</p>
-        <div class="meta">${meta(e)}</div>
-        <span class="read-more">Read essay <span aria-hidden="true">→</span></span>
+        ${e.subtitle ? `<p class="card-subtitle">${esc(e.subtitle)}</p>` : ""}
+        ${e.date ? `<div class="meta">${meta(e)}</div>` : ""}
+        <span class="read-more">${e.substack ? "Read on Substack" : "Read essay"} <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </article>`;
@@ -129,16 +129,20 @@ const draftRow = (e) => `
       </a>
     </li>`;
 
+const postLaborCover = "/images/covers/post-labor-thumbnail.webp";
+const latest = {
+  title: "Ideas for Post-Labor Democracy are Pretty Whack",
+  substack: "https://ashujain17.substack.com/p/will-we-need-to-blow-up-data-centers",
+  cover: fs.existsSync(path.join(ROOT, "public", postLaborCover)) ? postLaborCover : null,
+  coverAlt: "A crowd watches a data center erupt in flames beneath a smoke-filled sky.",
+};
+
 const homeBody = `
 <section class="wrap intro">
   <h1>Essays</h1>
-  <a class="card-link substack-link" href="https://ashujain17.substack.com/p/will-we-need-to-blow-up-data-centers">
-    <h2 class="card-title">Latest essay</h2>
-    <span class="read-more">Read on Substack <span aria-hidden="true">→</span></span>
-  </a>
 </section>
 <section class="wrap essay-list">
-${published.map(card).join("\n")}
+${[latest, ...published].map(card).join("\n")}
 </section>
 ${
   drafts.length
@@ -188,7 +192,7 @@ const write = (rel, content) => {
   fs.writeFileSync(p, content);
 };
 
-write("index.html", layout({ title: config.title, description: config.tagline, body: homeBody, image: (published[0] || essays[0])?.cover }));
+write("index.html", layout({ title: config.title, description: config.tagline, body: homeBody, image: latest.cover || (published[0] || essays[0])?.cover }));
 essays.forEach((e, i) =>
   write(
     `essays/${e.slug}/index.html`,

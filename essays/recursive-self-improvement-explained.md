@@ -2,6 +2,7 @@
 title: "Why I Now Think Superintelligence Is Coming Soon and the Dangers It Brings: Recursive Self-Improvement, Explained"
 subtitle: "How AI got good at math and code, why AI research is next, and why that changes everything else"
 date: 2026-12-03
+substack: https://ashujain17.substack.com/p/why-i-now-think-superintelligence
 cover: /images/covers/recursive-self-improvement-explained.webp
 coverAlt: "Painting of a huge tiered tower under construction, ringed with cranes and lit by a glowing storm sky, while a crowd and a horse watch from the hillside."
 ---
