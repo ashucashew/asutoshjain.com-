@@ -78,7 +78,6 @@ ${image ? `<meta property="og:image" content="${siteUrl}${image}">\n<meta name="
     <a class="brand" href="/">${esc(config.title)}</a>
     <nav aria-label="Main">
       <a href="/"${pathname === "/" || type === "article" ? ' aria-current="page"' : ""}>Essays</a>
-      <a href="/projects/"${pathname === "/projects/" ? ' aria-current="page"' : ""}>Projects</a>
       <a href="/feed.xml">RSS</a>
     </nav>
   </div>
