@@ -1,14 +1,15 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const M=Model, fmt=n=>n.toLocaleString('en-US'), pct=x=>x==null?'—':(x*100).toFixed(1)+'%', pp=x=>x==null?'—':(x>0?'+':'')+(100*x).toFixed(1)+' pp';
+const M=Model, fmt=n=>n.toLocaleString('en-US'), pct=x=>x==null?'—':(x*100).toFixed(1)+'%';
 const months='January February March April May June July August September October November December'.split(' ');
-const tabs=['Overview','Retention','Chapters','Experiment','Field Atlas'];
+const tabs=['Overview','Retention','Chapters','Field Atlas'];
+const atlasPage=tabs.indexOf('Field Atlas');
 const quarters=['Jan – Mar','Apr – Jun','Jul – Sep','Oct – Dec'];
 const icons={
   Overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   Retention:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
   Chapters:'<path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h7v18M14 9h5v12M8 7h2M8 11h2M8 15h2"/>',
-  Experiment:'<path d="M9 3h6M10 3v7L4 19q-.8 2 2 2h12q2.8 0 2-2l-6-9V3M8 14h8"/>',
+  flask:'<path d="M9 3h6M10 3v7L4 19q-.8 2 2 2h12q2.8 0 2-2l-6-9V3M8 14h8"/>',
   circle:'<circle cx="12" cy="12" r="9.6"/><path d="M9.4 9a2.6 2.6 0 1 1 4.1 2.2c-1 .7-1.5 1-1.5 2.2M12 17h.01"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',
@@ -24,7 +25,7 @@ const icons={
 const svg=(name,size=18)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
 const logo='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="5"/><path d="M20 1v14m0 10v14M1 20h14m10 0h14M6.5 6.5l10 10m7 7 10 10M6.5 33.5l10-10m7-7 10-10"/></svg>';
 const button=(title,go,cls='link',icon='')=>'<button class="'+cls+'" data-go="'+go+'">'+(icon?svg(icon):'')+title+'</button>';
-let state={page:typeof location!=='undefined'&&location.hash==='#field-atlas'?4:0,chapter:-1,q:-1,step:3,search:'',sort:0,desc:false};
+let state={page:typeof location!=='undefined'&&location.hash==='#field-atlas'?atlasPage:0,chapter:-1,q:-1,step:3,search:'',sort:0,desc:false};
 const byChapter=(p,c)=>p.filter(v=>v.c===c);
 function getList(){return M.selected(state.chapter,state.q)}
 function scope(){return (state.chapter<0?'All chapters':M.chapters[state.chapter])+' · '+(state.q<0?'Jan – Dec':quarters[state.q])+' 2025 signups'}
@@ -33,19 +34,19 @@ function control(id,label,icon,all,options,current){
 }
 function render(){
   const s=state, people=getList(),f=M.funnel(people);
-  el('top').innerHTML='<button class="brand" data-go="tab0">'+logo+'Chapter Analytics</button><nav aria-label="Analytics">'+tabs.map((label,i)=>'<button class="tab" '+(i===s.page?'aria-current="page"':'')+' data-go="tab'+i+'">'+label+'</button>').join('')+'</nav><div class="right"><button class="tag sample" data-go="guide">'+svg('Experiment',15)+'Synthetic data</button><button class="help" data-go="guide" aria-label="How to use Chapter Analytics">'+svg('circle',21)+'</button></div>';
-  el('atlas').hidden=s.page!==4;
-  el('foot').hidden=el('main').hidden=s.page===4;
-  if(s.page===4){
+  el('top').innerHTML='<button class="brand" data-go="tab0">'+logo+'Chapter Analytics</button><nav aria-label="Analytics">'+tabs.map((label,i)=>'<button class="tab" '+(i===s.page?'aria-current="page"':'')+' data-go="tab'+i+'">'+label+'</button>').join('')+'</nav><div class="right"><button class="tag sample" data-go="guide">'+svg('flask',15)+'Synthetic data</button><button class="help" data-go="guide" aria-label="How to use Chapter Analytics">'+svg('circle',21)+'</button></div>';
+  el('atlas').hidden=s.page!==atlasPage;
+  el('foot').hidden=el('main').hidden=s.page===atlasPage;
+  if(s.page===atlasPage){
     el('top').innerHTML=el('top').innerHTML.replace('Synthetic data','Public data').replace('data-go="guide"','data-go="sources"')
     document.title='Field Atlas · Chapter Analytics';
     if(typeof window!=='undefined')window.refreshAtlas?.()
     return
   }
-  const title=['Volunteer overview','Volunteer retention','Chapter comparison','First-event experiment'][s.page];
-  const desc=['Track the journey from signup to chapter leadership.','See who stays involved after signing up.','Compare participation and leadership across 30 chapters.','Did a personal invitation help trainees attend sooner?'][s.page];
+  const title=['Volunteer overview','Volunteer retention','Chapter comparison'][s.page];
+  const desc=['Track the journey from signup to chapter leadership.','See who stays involved after signing up.','Compare participation and leadership across 30 chapters.'][s.page];
   el('main').innerHTML='<div class="head mast"><div><h1>'+title+'</h1><p class="sub">'+desc+'</p></div><div class="controls">'+(s.page===2?'':control('chapter','Chapter','Chapters','All chapters',M.chapters,s.chapter))+control('quarter','Signup period','calendar','Full year 2025',quarters.map((q,i)=>'Q'+(i+1)+' 2025'),s.q)+'<button class="btn" data-go="download" title="Download filtered aggregate CSV" aria-label="Export CSV">'+svg('export')+'<span class="download-label">Export</span></button></div></div>'+
-    [overview,retention,chapters,experiment][s.page](people,f);
+    [overview,retention,chapters][s.page](people,f);
   document.title=title+' · Chapter Analytics';
 }
 function spark(series,color,i){
@@ -67,21 +68,17 @@ function overview(list,f){
   return meters(list,f)+'<div class="grid maincols"><section class="box funnel"><div class="head"><h2>Participation funnel</h2>'+button('Definitions','definitions')+'</div><p class="sub">Select a stage to inspect its conversion rate.</p><div class="frow flabels"><span>Milestone</span><span></span><span>People</span><span>Conversion</span></div>'+
     f.map((r,k)=>'<button class="frow" data-go="stage'+k+'" aria-pressed="'+(k===state.step)+'"><span>'+r.name+'</span>'+track(M.div(r.n,list.length))+'<b>'+fmt(r.n)+'</b><span>'+(k?pct(r.rate):'—')+'</span></button>').join('')+
     '<p class="mini fnote">Conversion measures the share reaching each milestone from the prior stage by Dec 31, 2025. Late signups had less time to progress.</p></section>'+
-    '<section class="box panel detail" id="detail" aria-live="polite">'+detail(f,list,idx)+'</section></div>'+eventPanel(list,f);
+    '<section class="box panel detail" id="detail" aria-live="polite">'+detail(f,idx)+'</section></div>'+eventPanel(list,f);
 }
-function detail(f,list,idx){
-  const i=state.step,row=f[i],ex=M.experiment(list),delta=ex.delta;
+function detail(f,idx){
+  const i=state.step,row=f[i];
   const titles=['Signups','Signup to onboarding','Onboarding to training','Training to first event','First to second event','Return to hosting','Hosting to leadership'];
   const below=['', 'have yet to attend orientation.', 'have yet to finish training.', 'have yet to attend their first event.', 'have yet to attend a second event.', 'have yet to host an event.', 'have yet to become a team lead.'];
-  const context=['This is the starting population for the selected chapters and signup period.','Orientation is the first recorded activity after signup.','Completing training places a volunteer into the simulated invitation study.','','A second event signals continued involvement. Check retention by signup month to compare volunteers with similar follow-up time.','Each event has a single host. Limited hosting opportunities can constrain this step.','The study records a leadership appointment separately from hosting.'];
+  const context=['This is the starting population for the selected chapters and signup period.','Orientation is the first recorded activity after signup.','Training is the last step before a volunteer can attend a chapter event.','Select a signup quarter to see how many trainees attended their first event by year-end.','A second event signals continued involvement. Check retention by signup month to compare volunteers with similar follow-up time.','Each event has a single host. Limited hosting opportunities can constrain this step.','The simulation records a leadership appointment separately from hosting.'];
   const blurb=i?'<strong>'+fmt(row.n)+' of '+fmt(row.prev)+'</strong> reached this stage. '+(row.lost?'<strong>'+fmt(row.lost)+'</strong> '+(row.lost===1?'person has':"people have")+' yet to '+below[i].split("have yet to ")[1]:''):'See which months brought in the most volunteers.';
-  const valid=ex.ci!==null;
   return '<div class="head"><div class="eyebrow">'+svg('focus',17)+'Stage detail</div>'+(i===idx&&row.lost?'<span class="tag warm">Largest loss</span>':'')+'</div><h2>'+titles[i]+'</h2><div class="number">'+(i?pct(row.rate):fmt(row.n))+'</div><p class="info">'+blurb+'</p>'+
-    '<div class="outcomes">'+(i===3?
-     '<div class="head"><h3>Personal invitations</h3>'+svg('Experiment',19)+'</div><p>Simulated first-event attendance within 30 days of training</p>'+
-     ex.arms.map((arm,j)=>'<div class="head"><span>'+(j?'Personal invite':'Standard email')+'</span><b>'+pct(arm.rate)+'</b></div>'+track(arm.rate,j?'#c8102e':'#938b83','height:9px;margin-top:-5px')).join('')+
-     '<p class="mini">'+(valid?'<b class="'+(delta>0?'note':'')+'">'+pp(delta)+'</b> difference · '+fmt(ex.n)+' trainees':'Insufficient data for comparison')+'</p>'+button('View experiment','tab3','btnPrimary'):
-     '<p>'+context[i]+'</p>'+button('View monthly counts','metric'+i,'btnPrimary')+button(i===4?'Explore retention':'Inspect first-event attendance',i===4?'tab1':'stage3'))+'</div>';
+    '<div class="outcomes"><p>'+context[i]+'</p>'+button('View monthly counts','metric'+i,'btnPrimary')+
+    (i===3||i===4?button('Explore retention','tab1'):button('Inspect first-event attendance','stage3'))+'</div>';
 }
 function eventPanel(list,f){
   const es=M.eventStats(list),leadDays=list.filter(p=>p.days.length>6).map(p=>p.days[6]-p.days[0]).sort((a,b)=>a-b),n=leadDays.length;
@@ -121,14 +118,6 @@ function chapters(list){
   return '<section class="box panel"><div class="head"><h2>Chapter outcomes</h2><input type="search" id="chapterSearch" placeholder="Find a chapter" aria-label="Find a chapter"></div><p class="sub">Select a city for its funnel. Select a column to sort.</p><p class="mini caption">First event is a share of trainees. Repeat is a share of first-time attendees. Days 30–59 measures activity among signups with enough follow-up. Without staff counts distinct events run by volunteers among events this group attended.</p><div class="scroll"><table><thead><tr>'+
     columns.map((col,i)=>'<th scope="col" '+(state.sort===i?'aria-sort="'+(state.desc?'descending':'ascending')+'"':'')+'>'+button(col+svg(i!==state.sort?'sort':state.desc?'down':'up',15),'sort'+i,'sort'+(state.sort===i?' here':''))+'</th>').join('')+'</tr></thead><tbody id="chapterBody">'+chapterBody(list)+'</tbody></table></div><p class="mini caption">Differences can reflect local schedules, chapter size or time since signup. A dash means there is no eligible denominator.</p></section>';
 }
-const armNames=['Standard email','Personal invitation'];
-function experiment(list){
-  const e=M.experiment(list),ci=e.ci, diff=ci?pp(ci[0])+' to '+pp(ci[1]):'Insufficient data';
-  const outcome=ci?(ci[0]>0?'Higher attendance with personal invitations':ci[1]<0?'Lower attendance with personal invitations':'The difference is uncertain'):'Too few trainees for comparison';
-  return miniCards([['Attendance difference',pp(e.delta),'Personal invitation minus standard email'],['95% confidence interval',diff,'pp means percentage points'],['Eligible trainees',fmt(e.n),fmt(e.pending)+' awaiting a full 30 days']])+
-    '<section class="box panel spaced"><div class="head"><h2>First event within 30 days of training</h2>'+button('Back to funnel','tab0')+'</div><p class="sub">Simulated randomized trial · '+scope()+'</p><div class="grid duo spaced"><div class="rows">'+e.arms.map((r,i)=>'<div class="barline"><div class="head"><h3>'+armNames[i]+'</h3><b>'+pct(r.rate)+'</b></div>'+track(r.rate,i?'#c8102e':'#938b83')+'<p class="mini" style="margin-top:7px">'+fmt(r.yes)+' of '+fmt(r.n)+' attended'+(r.n?' · 95% interval '+pct(r.ci[0])+' to '+pct(r.ci[1]):'')+'</p></div>').join('')+'</div><div class="inset"><h3>'+outcome+'</h3><p>'+(ci?(ci[0]<=0&&ci[1]>=0?'The interval includes zero. This sample is compatible with no effect.':'The interval excludes zero for this simulated sample. '):'Both groups need trainees with 30 days of follow-up. ')+'The simulator gives personal invitations a built-in advantage. Real effects would need a field test.</p></div></div></section>'+
-    '<section class="box panel spaced"><h2>How to test this in practice</h2><div class="grid duo spaced"><div><h3>Design</h3><p class="sub">At training completion, randomly assign each volunteer with equal probability to a standard email or a personal invitation from a chapter host. Count attendance on days 1–30 by assigned group, including anyone who never replied. A trainee with no event available in that window still counts.</p></div><div><h3>Decision</h3><p class="sub">Choose a minimum worthwhile increase before starting. Track organizer minutes per extra attendee and confirm that local events have room. Use the full trial for a decision. Chapter and quarter filters are exploratory.</p></div></div><p class="mini caption">Wilson intervals for each rate and a Newcombe interval for the difference assume independent outcomes. A live trial should account for shared chapter conditions. The funnel includes all available follow-up, so its percentages differ.</p></section>';
-}
 const dialog=el('dialog');
 function show(title,body){
   dialog.innerHTML='<div class="head"><h2 id="dialogtitle">'+title+'</h2><button class="smallbtn" data-go="close" aria-label="Close">'+svg('close')+'</button></div><div class="dialogtext">'+body+'</div>';
@@ -143,8 +132,8 @@ function showMetric(i){
 function guide(){
   show('How to use Chapter Analytics',[
     ['Field Atlas','The map compares public event locations with the Humans in Control directory. Its 2026 locations are separate from the fictional chapters in the other tabs.'],
-    ['A fictional volunteer network','Seed '+M.seed+' generates 5,000 fictional signups across 30 example chapters and 300 scheduled events in 2025. The first four tabs use this simulation. No organizational records, contacts or external services are used.'],
-    ['Start with the funnel','Select “Attended first event” to see who progressed after training. Open the experiment to compare two invitation methods over the same 30-day period. Select a summary card for monthly counts.'],
+    ['A fictional volunteer network','Seed '+M.seed+' generates 5,000 fictional signups across 30 example chapters and 300 scheduled events in 2025. Overview, Retention and Chapters use this simulation. No organizational records, contacts or external services are used.'],
+    ['Start with the funnel','Select “Attended first event” to see who progressed after training. Select a summary card for monthly counts.'],
     ['Filters follow people','Choose a chapter and signup quarter. All later milestones up to Dec 31 stay visible. The Chapters tab compares all cities and keeps the selected quarter. Export saves the current view as aggregate CSV.'],
     ['Retention','Each window includes only people with enough time since signup to see the whole window. A dash indicates a missing denominator. The counts beneath each rate show who was active and how many were eligible.'],
     ['Leadership','A volunteer-led event has a volunteer host and no staff support. Staff-assisted events have both. Staff-led events have no volunteer host. Unique events count once if anyone in the current selection attended, even if the host joined earlier.'],
@@ -158,8 +147,7 @@ function exportRows(list){
   }
   if(state.page===1)return [['Signup month','Signups','Days after signup','Active','Eligible','Rate'],...cohortRows(list).flatMap(([m,n,...rr])=>rr.map((r,i)=>[m,n,windowName(periods[i]),r.count,r.total,pct(r.rate)]))];
   if(state.page===2)return [[...columns,'First n / eligible','Repeat n / eligible','Active n / eligible','Independent n / events'],...chapterRows(list).map(({v,sub})=>[...v.map(chapterFmt),...sub.filter(Boolean)])];
-  const e=M.experiment(list);
-  return [['Arm','Attended in 30 days','Eligible','Rate','Lower 95%','Upper 95%'],...e.arms.map((a,i)=>[armNames[i],a.yes,a.n,pct(a.rate),...(a.n?a.ci.map(pct):['',''])]),['Difference in percentage points','','',pp(e.delta),...(e.ci?e.ci.map(pp):['',''])],['Still in follow-up',e.pending]];
+
 }
 function download(){
   const rows=exportRows(getList());
@@ -188,7 +176,7 @@ document.addEventListener('click',e=>{
   }
   if(go.startsWith('choose')){state.page=0;state.chapter=i}
   if(go.startsWith('tab')){state.page=i;if(i===2)state.chapter=-1}
-  history.replaceState(null,'',location.pathname+location.search+(state.page===4?'#field-atlas':''));
+  history.replaceState(null,'',location.pathname+location.search+(state.page===atlasPage?'#field-atlas':''));
   state.search='';state.step=3;redraw();window.scrollTo(0,0);
 });
 document.addEventListener('change',e=>{
