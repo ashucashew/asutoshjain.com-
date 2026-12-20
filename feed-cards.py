@@ -1,25 +1,25 @@
-"""Read the three homepage entries from the publication's public RSS feed."""
+"""Read the three homepage entries from the publication's public archive."""
 import json
 import sys
-from email.utils import parsedate_to_datetime
 from urllib.request import urlopen
-from xml.etree import ElementTree
 
 publication = 'https://ashujain17.substack.com'
-with urlopen(publication + '/feed', timeout=20) as response:
-    items = ElementTree.parse(response).findall('./channel/item')
+from urllib.request import Request
+
+request = Request(publication + '/api/v1/archive?sort=new&limit=12',
+                  headers={'User-Agent': 'AsutoshJain.com/1.0 (+https://asutoshjain.com/)', 'Accept': 'application/json'})
+with urlopen(request, timeout=20) as response:
+    items = json.load(response)
 
 cards = []
 for item in items:
-    url = item.findtext('link', '')
-    title = item.findtext('title', '').strip()
+    url = item.get('canonical_url', '')
+    title = item.get('title', '').strip()
     if not url.startswith(publication + '/p/') or not title:
         continue
     print(title, url, file=sys.stderr)
-    image = item.find('enclosure')
-    cards.append(dict(url=url, title=title, subtitle=item.findtext('description',''),
-                      date=parsedate_to_datetime(item.findtext('pubDate')).date().isoformat(),
-                      cover=image.get('url','') if image is not None else ''))
+    cards.append(dict(url=url, title=title, subtitle=item.get('subtitle') or '',
+                      date=item['post_date'][:10], cover=item.get('cover_image') or ''))
 
 def match(*terms):
     matches = [c for c in cards if any(t in (c['title']+' '+c['url']).lower() for t in terms)]
