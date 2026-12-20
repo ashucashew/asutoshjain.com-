@@ -1,0 +1,35 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/league-spartan.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#141210;--red:#c8102e;--paper:#faf8f3;--rule:#dcd6ca;--mutedText:#564f47;--display:'League Spartan',Arial,sans-serif;--text:Inter,Arial,sans-serif;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.065' filter='url(%23noise)' d='M0 0h175v175H0z'/%3E%3C/svg%3E")}
+html,body{background:var(--paper);font-family:var(--text);color:var(--ink)}
+body{background-image:var(--grain);min-height:100vh}
+[hidden]{display:none!important}
+body>header{background-color:#141210;color:var(--paper);background-image:var(--grain);border:0}
+header .top,header .bar{min-height:68px;height:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .brand,header .identity{font:760 1.54rem/1 var(--display);letter-spacing:.025em;color:white;text-transform:uppercase;display:flex;align-items:center;gap:9px;white-space:nowrap}
+header .brand svg,header .identity svg{width:35px;height:35px;margin-top:-4px}
+header nav{align-self:stretch;display:flex;gap:clamp(14px,2.3vw,37px)}
+header nav button,header nav button.tab{border:0;position:relative;background:transparent;padding:4px 0 0;color:#f1ece4;font:640 .905rem/1 var(--display);text-transform:uppercase;letter-spacing:.055em;white-space:nowrap}
+header nav button.tab svg{display:none}
+header nav button:is(.on,:hover,[aria-current]),header nav button.tab:is(:hover,[aria-current]){color:white;border:0;font-weight:690}
+header nav button:is(.on,[aria-current])::after,header nav button.tab[aria-current]:after{content:'';position:absolute;left:0;bottom:0;right:0;height:5px;background:#e41d3b;border-radius:0}
+header nav button:hover:after{content:'';position:absolute;left:0;bottom:0;right:0;height:4px;background:#faf8f3}
+header .right{margin:0;gap:6px}
+header .help{color:#fff}header .help:hover{background:#413b37}
+header button.sample,#about{background:#c8102e;color:white;border:0;border-radius:1px;letter-spacing:.09em;font:690 .78rem/1.15 var(--display);padding:12px 15px 9px;text-transform:uppercase}
+header .sample svg{display:none}header button.sample:hover,#about:hover{background:#a30b25}
+h1,h2,h3,dialog h2{font-family:var(--display);color:#141210;font-weight:690;letter-spacing:-.025em}
+h1{font-weight:760;line-height:1;text-transform:uppercase}
+button,input,textarea,select,dialog{border-radius:2px}
+:focus-visible{outline:3px solid #b98616;outline-offset:3px}
+a{color:#ad0e29;text-underline-offset:3px}
+@media(max-width:1020px){header .bar,header .top{flex-wrap:wrap;padding:15px 0 0;gap:0}header nav{width:100%;order:3;min-height:46px;justify-content:start;overflow-x:auto;scrollbar-width:none;gap:24px}header .brand,header .identity{font-size:1.38rem}header nav button,header nav button.tab{font-size:.84rem;letter-spacing:.025em}}
+@media(max-width:620px){header nav{gap:18px}header .brand,header .identity{font-size:1.19rem;gap:6px}header .brand svg,header .identity svg{width:26px;height:26px}header button.sample,#about{padding:10px 10px 8px;font-size:.7rem}header .right{gap:3px}}
+
+/* The portfolio link remains available on every project view. */
+.portfolio-nav { background:#141210; color:#faf8f3; border-bottom:1px solid #fff2; }
+.portfolio-nav div { display:flex; align-items:center; justify-content:space-between; margin:auto; width:min(1330px,92%); min-height:35px; gap:8px; font:500 13px var(--text); }
+.portfolio-nav a { display:inline-flex; align-items:center; gap:8px; padding:8px 0; color:inherit; text-decoration:none; }
+.portfolio-nav a:hover { text-decoration:underline; }
+.portfolio-nav span { color:#cdc5ba; font-size:12px; }
+@media(max-width:430px){.portfolio-nav .author{display:none}}

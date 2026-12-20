@@ -184,3 +184,13 @@ nav a:hover { color: var(--text); }
   .draft-body p { display: none; }
   .drafts { margin-top: 64px; }
 }
+
+.site-header nav [aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 7px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.projects .card-image { align-self: center; }
+.projects .card-subtitle { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .site-header nav { gap: 12px; }
+  .site-header nav a { font-size: 14px; }
+  .header-inner { height: auto; min-height: 60px; gap: 8px; flex-wrap: wrap; padding-block: 12px; }
+  .brand { font-size: 16px; }
+}

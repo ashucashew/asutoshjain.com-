@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Analytics · Asutosh Jain</title>
+
+<link rel="canonical" href="https://asutoshjain.com/projects/chapter-analytics/">
+<meta property="og:title" content="Chapter Analytics · Asutosh Jain">
+<meta property="og:description" content="Explore simulated volunteer participation and map public event locations against local groups.">
+
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' stroke='%23c8102e' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="chapter.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="portfolio-nav"><div>
+  <a href="/projects/"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2 1 8l6 6M1 8h14"/></svg><span class="author">Asutosh Jain /</span> Projects</a>
+  <span>Independent prototype</span>
+</div></div>
+<header><div class="top shell" id="top"></div></header>
+<main class="shell" id="main"></main>
+<section class="shell" id="atlas" hidden aria-label="Field Atlas"></section><template id="atlas-body"><link href="atlas/style.css" rel="stylesheet"><div class="container"><div class="head"><div><div class="eyebrow">AI Reality Check &nbsp; / &nbsp; November 13–15, 2026</div><h1>Field Atlas</h1><p>Local group coverage · Public listings from December 2026</p></div><div class="controls"><button id="method">Sources &amp; method</button><label for="radius">Search radius</label><select id="radius"><option value="10">10 miles</option><option value="25">25 miles</option><option value="50" selected>50 miles</option><option value="100">100 miles</option><option value="200">200 miles</option></select><button id="csv">Export CSV</button></div></div>
+<section class="kpis" id="kpis"></section>
+<section class="board"><div class="mapPanel"><div class="legend"><span><i class="dot far"></i>Outside radius</span><span><i class="dot near"></i>Within radius</span><span><i class="square"></i>Group</span><button id="reset" title="Reset map zoom">Reset</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+<svg id="map" role="group" aria-label="Interactive map of US host towns and local groups. The directory below contains all records." viewBox="0 5 875 560"><g id="land"></g><g id="layers"></g></svg><span class="inset">AK &amp; HI inset · Approximate centers</span><span id="tip" hidden></span></div>
+<aside id="detail"></aside></section>
+<div id="scenario" hidden></div>
+<div class="listbar"><h2>Directory</h2><div class="controls"><input type="search" placeholder="City or state code" id="search" aria-label="City or state code"><select id="filter" aria-label="Location type"><option value="all">All host locations</option><option value="far">Outside radius</option><option value="near">Within radius</option><option value="online">Online hosts</option><option value="groups">Local groups</option></select></div></div>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div><footer>Public directory snapshot · December 20, 2026 &nbsp; / &nbsp; No individual volunteer records</footer>
+</div>
+<dialog id="sources"><form method="dialog"><button style="float:right">Close</button></form><h2>About this map</h2>
+<p>The <a href="https://realitycheckhq.org/" target="_blank" rel="noopener">AI Reality Check map</a> reports 62 events. Its location labels yield 54 in-person host locations and four online hosts, including DC. Multiple events can share a location. The unit here is a distinct host label, so Brooklyn and New York are separate. Online hosts appear only in the directory.</p>
+<p>The <a href="https://humansincontrol.org/groups/" target="_blank" rel="noopener">local group directory</a> listed 20 groups in 16 states on December 20, 2026. Oregon has no town in its listing and is excluded from distance calculations. State pages for California, Nevada and Iowa are offered separately.</p>
+<p>Distance is straight-line mileage between approximate town centers, including across state lines. Four regional proxies are uncertain. Greater Boston uses Boston, Hudson Valley uses Poughkeepsie, South Jersey uses Woodbury and Tri-Cities uses Kennewick. Toggle them below. Travel times, eligibility, frequency, attendance and actual access are unknown.</p>
+<label><input type="checkbox" id="proxy" checked> Include regional proxies in distance estimates</label>
+<p>A scenario places one hypothetical group at a host center. It changes only this view. No contacts, signups or meetings are created. Exports reflect current filters and scenario.</p><p>Map boundaries via Natural Earth and QGIS. Selection and radius are temporary. Independent analysis of public pages.</p></dialog>
+</template><script defer src="atlas/places.js"></script><script defer src="atlas/land.js"></script><script defer src="atlas/atlas.js"></script>
+<footer class="shell" id="foot"><span>Independent prototype · Simulated volunteer data</span><button class="link" data-go="guide">How the numbers work</button></footer>
+<dialog id="dialog" aria-labelledby="dialogtitle"></dialog>
+<noscript>Enable JavaScript to explore the simulated data.</noscript>
+</body>
+</html>

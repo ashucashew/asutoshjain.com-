@@ -1,0 +1,28 @@
+:root{--blue:#ba0e2b;--line:#ddd6ca;--sub:#5e574e;--light:#f9ecea;--muted:#f2eee7;--orange:#91420e;--peach:#fcead9}
+.shell{width:min(1330px,92%)}
+body header .top{width:min(1330px,92%)}
+h1,.mast h1{font:760 clamp(2.1rem,3.6vw,3.5rem)/1 var(--display);letter-spacing:-.03em}
+h2,.head h2,.detail h2,.funnel .head h2{font-size:1.59rem;line-height:1.05}
+h3{font-size:1.25rem}
+.sub{margin-top:3px;font-size:1rem}
+.box,.detail,.metric,.control,.btn,.btnPrimary,.iconbox,.track,.fill,.tag,.inset,button.frow,.segment,.search{border-radius:2px;box-shadow:none}
+.metric{background:#fffefb;border-top:3px solid #211f1c}.metric:hover{border-color:var(--red)}
+.metric .label,.label,.control svg,button.frow{color:#36312c}
+.value,.number{font-family:var(--display);font-weight:690;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.metric .bottom{margin:14px 0 4px}
+.detail{background:#fffefa;border-color:var(--line);border-top:4px solid var(--red)}
+.btnPrimary,.btn{background:var(--red);font:690 .87rem var(--display);text-transform:uppercase;letter-spacing:.08em;padding-top:3px;color:white;border:0}
+.btn:hover,.btnPrimary:hover{background:#990c25}
+.eyebrow,.tag{font-family:var(--display);font-weight:665;padding-top:6px;font-size:.87rem}
+.control,.search{border-color:#ccc4b9}
+.track,.frow .track,th,.scroll th:first-child{background:#f3f0eb}
+.fill{background:#6f645b}.frow[aria-pressed=true] .fill{background:var(--red)}
+.frow[aria-pressed=true] .track{background:#f1d4d8}
+button.frow:hover,tbody tr:hover{background:#f6f3ee}
+button.frow[aria-pressed=true]{background:#fbefee;color:#97132a}
+.panel th,.panel td,.fnote{border-color:var(--line)}
+@media(max-width:680px){.shell,body header .top{width:calc(100% - 28px)}.head h2,.funnel .head h2,.detail h2{font-size:1.26rem}.value{font-size:1.86rem}.sub{font-size:.91rem}.top nav{gap:16px}.top nav button.tab{font-size:.76rem;letter-spacing:0}.top nav button.tab[aria-current]{color:#ff99a5}.metric .label{font-size:.81rem}.control{flex:1}.metric{padding:12px 10px}}
+@media(min-width:1021px){header button.sample{min-width:140px}}@media(max-width:520px){header .top nav{flex-wrap:wrap;justify-content:center;gap:0 20px;padding:5px 0}header nav button.tab{min-height:34px}}
+@media(min-width:1021px) and (max-width:1170px){header .top nav{gap:15px}header .brand{font-size:1.31rem}header button.sample{min-width:126px}}
+@media(max-width:460px){header .brand{font-size:clamp(.89rem,4.25vw,1.19rem);letter-spacing:.01em}header .brand svg{width:22px;height:22px}header button.sample{letter-spacing:.04em;font-size:.66rem;padding:9px 7px 7px}}
+@media(max-width:364px){header .brand svg{display:none}}

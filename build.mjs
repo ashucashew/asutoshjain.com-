@@ -76,8 +76,9 @@ ${image ? `<meta property="og:image" content="${siteUrl}${image}">\n<meta name="
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">${esc(config.title)}</a>
-    <nav>
-      <a href="/">Essays</a>
+    <nav aria-label="Main">
+      <a href="/"${pathname === "/" || type === "article" ? ' aria-current="page"' : ""}>Essays</a>
+      <a href="/projects/"${pathname === "/projects/" ? ' aria-current="page"' : ""}>Projects</a>
       <a href="/feed.xml">RSS</a>
     </nav>
   </div>
@@ -158,6 +159,41 @@ ${drafts.map(draftRow).join("\n")}
     : ""
 }`;
 
+const projects = [
+  {
+    title: "Chapter Analytics",
+    slug: "chapter-analytics",
+    preview: "coverage.svg",
+    description: "Where do volunteers drop off, and how far is the next local group? Explore a simulated volunteer network and test new meeting locations using public event data.",
+    action: "Open dashboard",
+  },
+  {
+    title: "Policy Ledger",
+    slug: "policy-ledger",
+    preview: "matrix.svg",
+    description: "Compare seven US AI bills and laws against the goals of Humans in Control. Inspect coverage, reporting deadlines and the evidence needed to tell whether a policy works.",
+    action: "Explore policies",
+  },
+];
+
+const projectsBody = `
+<section class="wrap intro">
+  <h1>Projects</h1>
+  <p>Independent tools for exploring AI policy and grassroots organizing.</p>
+</section>
+<section class="wrap essay-list projects" aria-label="Interactive projects">
+${projects.map((project) => `  <article class="card">
+    <a class="card-link" href="/projects/${project.slug}/">
+      <div class="card-image"><img src="/projects/${project.preview}" width="900" height="600" alt=""></div>
+      <div class="card-body">
+        <h2 class="card-title">${esc(project.title)}</h2>
+        <p class="card-subtitle">${esc(project.description)}</p>
+        <span class="read-more">${project.action} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </article>`).join("\n")}
+</section>`;
+
 const essayBody = (e) => {
   // Previous/next stay within the same group, so readers of a finished essay aren't sent into a draft.
   const group = e.draft ? drafts : published;
@@ -192,6 +228,12 @@ const write = (rel, content) => {
   fs.writeFileSync(p, content);
 };
 
+write("projects/index.html", layout({
+  title: `Projects · ${config.title}`,
+  description: "Explore Chapter Analytics and Policy Ledger, two independent tools for grassroots organizing and AI policy research.",
+  pathname: "/projects/",
+  body: projectsBody,
+}));
 write("index.html", layout({ title: config.title, description: config.tagline, body: homeBody, image: latest.cover || (published[0] || essays[0])?.cover }));
 essays.forEach((e, i) =>
   write(

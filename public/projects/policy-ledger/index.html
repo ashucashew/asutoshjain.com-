@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Policy Ledger · Asutosh Jain</title>
+
+<link rel="canonical" href="https://asutoshjain.com/projects/policy-ledger/">
+<meta property="og:title" content="Policy Ledger · Asutosh Jain">
+<meta property="og:description" content="Compare AI legislation, review its limits and examine evidence of impact.">
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="ledger.css"></head><body>
+<div class="portfolio-nav"><div>
+  <a href="/projects/"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2 1 8l6 6M1 8h14"/></svg><span class="author">Asutosh Jain /</span> Projects</a>
+  <span>Independent prototype</span>
+</div></div>
+<header><div class="bar"><div class="identity"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="5"/><path d="M20 1v14m0 10v14M1 20h14m10 0h14M6.5 6.5l10 10m7 7 10 10M6.5 33.5l10-10m7-7 10-10"/></svg>Policy Ledger</div><nav><button data-tab="brief">Policy briefs</button><button data-tab="compare">Goal matrix</button><button data-tab="pair">Side by side</button><button data-tab="research">Review evidence</button></nav><button id="about">Method</button></div></header>
+<main><div class="row topline"><div>Humans in Control &nbsp; / &nbsp; Independent research prototype</div><span>Snapshot · Dec 20, 2026</span></div>
+<section id="brief" class="cols"><aside><h2>Watchlist</h2><p class="hint">4 proposals · 3 signed laws</p><div class="row filters"><select id="stage" aria-label="Stage"><option value="">All stages</option><option>Introduced</option><option>Enacted</option><option>In force</option></select><select id="state" aria-label="Jurisdiction"><option value="">All regions</option><option>California</option><option>New York</option><option>Federal</option><option>Illinois</option></select></div><div id="records"></div></aside><article id="article"></article></section>
+<section id="compare" hidden><div class="intro"><span class="overline">Cross-policy review</span><h1>Which goals have legal backing?</h1><p>Select a cell to inspect the reasoning. A dash means no matching provision was identified. Proposed provisions describe what would happen if enacted.</p></div>
+<div class="row key"><span class="lvl2">Direct</span><span class="lvl1">Partial</span><span class="lvl0">No provision found</span><label><input id="live" type="checkbox"> In force only</label></div><div class="panel grid"><table id="matrix"></table></div><div id="reason" class="panel"></div><div class="hint">The seven tests break down HIC’s <a href="https://humansincontrol.org/demands/" target="_blank" rel="noopener">three public demands</a>. Ratings describe the legal mechanism. Impact evidence appears in each brief.</div></section>
+<section id="pair" hidden><div class="intro"><span class="overline">Policy comparison</span><h1>Side by side</h1><p>Compare the coverage, deadlines and enforcement of two measures. A proposed duty is conditional on passage.</p></div>
+<div class="pairpick"><label>First measure<select id="first"></select></label><label>Second measure<select id="second"></select></label><button id="swap">Swap</button><button class="primary" id="savePair">Export comparison</button></div>
+<div id="match"></div></section>
+<section id="research" hidden><div class="intro"><div class="overline">Analyst workspace</div><h1>Review new evidence</h1><p>Check an amendment or implementation report against the selected policy. Keep your findings separate from the original record.</p></div>
+<div class="work"><form id="reviewForm" class="panel"><label>Policy<select id="policy"></select></label>
+<div class="split"><label>Evidence type<select id="kind"><option>Bill text</option><option>Implementation</option><option>Outcome study</option><option>Other</option></select></label><label>Source date<input type="date" id="date"></label></div>
+<label>Public source URL<input type="url" placeholder="https://…" id="url" required pattern="https?://.+"></label>
+<label>Source excerpt<textarea id="excerpt" maxlength="9000" rows="7" required placeholder="Paste the relevant language here."></textarea></label>
+<div class="row"><button type="button" id="example">Load example</button><button class="primary">Check excerpt</button></div>
+<div class="hint" id="engine">Checking local model availability…</div><label id="aiLine" hidden><input type="checkbox" id="ai"> Add an on-device AI assessment</label></form><div><div class="panel" id="result" aria-live="polite"></div><div class="panel" id="notes"></div></div></div></section>
+<footer>Seven selected US policies · Public sources · Independent interpretations · No automatic updates</footer></main>
+<dialog id="handoff"><form method="dialog"><button style="float:right">Close</button></form><h2>Research prompt</h2><p>Use this task in a web-enabled research assistant. Only the published baseline is included. Review its sources before saving new evidence.</p><textarea aria-label="Research prompt" id="task" rows="12" style="width:100%;margin:16px 0" readonly></textarea><button class="primary" id="copyTask">Copy prompt</button></dialog>
+<dialog id="method"><form method="dialog"><button style="float:right">Close</button></form><h2>How to read this ledger</h2><p>Humans in Control calls for a frontier freeze, safety rules and an international agreement. We split safety rules into five tests using <a target="_blank" rel="noopener" href="https://humansincontrol.org/demands/">HIC’s published demands</a>. These provisional assessments are independent of HIC.</p>
+<p><b>Direct</b> means the text includes an express mechanism for the goal, even if its reach is narrow. <b>Partial</b> means the provision addresses a related step or a weaker version. <b>No provision found</b> means we did not identify a matching mechanism in the reviewed text. The tests do not measure political feasibility or combine into a score.</p>
+<p><b>Evidence ladder</b> &nbsp; A proposal can change. A signed law may still be awaiting its effective date. An operational portal or a filed disclosure demonstrates implementation. To credit a policy with a safety effect, seek a credible comparison, consistent measurement and independent corroboration.</p>
+<p>Sources and legislative stages are a December 20, 2026 snapshot. Verify amendments and effective dates against official text before relying on a brief. Pasted excerpts stay in the browser. Only saved notes persist on this device. Automated matches are leads for human review.</p></dialog>
+<script src="records.js"></script><script src="review.js"></script><script src="dossiers.js"></script><script src="app.js"></script>
+</body></html>

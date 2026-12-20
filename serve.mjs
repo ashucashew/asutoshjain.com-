@@ -13,7 +13,7 @@ if (process.argv.includes("--watch")) {
   for (const dir of ["essays", "public"]) fs.watch(path.join(ROOT, dir), { recursive: true }, () => { clearTimeout(t); t = setTimeout(build, 150); });
   fs.watch(path.join(ROOT, "build.mjs"), () => { clearTimeout(t); t = setTimeout(build, 150); });
 }
-const types = { ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".xml": "application/xml" };
+const types = { ".js": "text/javascript", ".woff2": "font/woff2", ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".xml": "application/xml" };
 http.createServer((req, res) => {
   let p = path.join(DIST, decodeURIComponent(req.url.split("?")[0]));
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
